@@ -1,0 +1,25 @@
+# Prompt Log Index
+
+This folder holds the AI prompts used while building the project, kept verbatim and in chronological order as required by the assignment brief. **Codex** and **Claude Code** were used in parallel, and **Antigravity** for a late review of this log (Claude Code entries are marked inline where recorded, and Codex entries are marked where disambiguation was needed).
+
+No prompts have been deleted or rewritten for tone. Claude Code also helped draft/reword a few prompts (including the usage API prompt); those drafting requests are preserved verbatim in the files below.
+
+## Stage-by-stage index
+
+| File | Stage / Focus | Tools recorded | Key direction & notes | Related docs |
+|---|---|---|---|---|
+| [`00-setup.md`](00-setup.md) | Planning & setup | Codex, Claude Code | Initial scoping, environment checks, handover, and setup decisions. Contains parallel-tool duplicates (#1/#2, #4/#5, #6/#7, #12/#13) and unrelated local workspace names explicitly redacted as `[redacted existing workspace]`. Entry #22 switches from Laravel 11 (#20) to Laravel 12 after Laravel 11 was blocked by security advisories (see [`../README.md`](../README.md#how-ai-was-used)). | [`../README.md`](../README.md) |
+| [`01-schema-design.md`](01-schema-design.md) | Schema design | Codex, Claude Code | Requested normalized schema, ER diagram, indexes, tenant isolation, idempotency, historical pricing, 5M+ scale notes, and review pause before migrations. | [`../docs/schema-design.md`](../docs/schema-design.md) |
+| [`02-schema-migrations.md`](02-schema-migrations.md) | Scale follow-up & migrations | Codex, Claude Code | Asked about 10× (50M) scale, migration order/numbering, and multi-DB tenant considerations. Records the 5 verbatim Plannotator Inbox approvals (`msg_01MAFJBFJ427RJCCNJNE53XAHH`). See `docs/schema-design.md` for the approved design corresponding to those 5 decisions. | [`../docs/schema-design.md`](../docs/schema-design.md) |
+| [`03-models-factories-seeders.md`](03-models-factories-seeders.md) | Models, factories & seeders | Codex, Claude Code | PHP vs SQL migration questions, model/seeder implementation prompt with tenant isolation, immutable pricing, realistic scenarios, and review gate. | [`../README.md`](../README.md#models-and-tenant-access) |
+| [`04-usage-api.md`](04-usage-api.md) | `POST /usage` API | Codex, Claude Code | Includes both prompt-drafting requests and the verbatim implementation prompt covering API key auth, tenant isolation, idempotency / `409`, concurrency safety, cycle rules, 120/min rate limit, and real HTTP tests. | [`../docs/usage-api-verification.md`](../docs/usage-api-verification.md) |
+| [`05-usage-aggregation.md`](05-usage-aggregation.md) | Queued daily aggregation | Codex, Claude Code | Short implementation prompt for updating daily usage totals and follow-up question on what data the queue covers. | [`../README.md`](../README.md#near-real-time-daily-usage) |
+| [`06-plan-changes-invoicing.md`](06-plan-changes-invoicing.md) | Plan changes & invoicing (Stage 4B) | Codex, Claude Code | Question-by-question interview (7 questions) with approval pause before coding: merchant approval/rejection/waivers, 80% / 100% / 110% warning & cap thresholds, browser + API parity, handover. | [`../docs/plan-changes-invoicing.md`](../docs/plan-changes-invoicing.md), [`../docs/stage-4b-verification.md`](../docs/stage-4b-verification.md) |
+| [`07-cache-dashboard.md`](07-cache-dashboard.md) | Late usage, benchmark, cache & dashboard (Stage 5) | Codex, Claude Code, Antigravity | Records the 1-hour late-usage grace period, dashboard UI/UX requests, 5M & 10× benchmark request, browser walkthrough request, and verification/status questions. Stage 5 (price cache and dashboard) was started by the Inbox answer "Start Stage 5", before the benchmark, rather than by a typed prompt. | [`../docs/benchmark.md`](../docs/benchmark.md), [`../docs/stage-5-verification.md`](../docs/stage-5-verification.md) |
+
+## Notes for reviewers
+
+- **Which tool:** entries without a label were typed into Codex in files 00 to 06, and into Claude Code in file 07 and in the last section of file 06.
+- **Delegated stages:** Pricing cache invalidation, dashboard query design, and the automated test suite do not have dedicated prompt files; the cache and dashboard were started by the Inbox answer "Start Stage 5" in `07-cache-dashboard.md`, and the tests were written during Stages 4B and 5. Their design and verification are documented in [`../docs/stage-5-verification.md`](../docs/stage-5-verification.md), [`../docs/benchmark.md`](../docs/benchmark.md), and [`../tests/Feature/`](../tests/Feature).
+- **Redactions:** Only unrelated existing local workspace/company references in `00-setup.md` (4 occurrences) were replaced with `[redacted existing workspace]`. All technical instructions, mistakes, and follow-ups remain intact.
+- **Handover notes:** `docs/stage-4b-handover.md`, named in one prompt in file 06, was an internal working note between AI sessions and is not included in this repository.
